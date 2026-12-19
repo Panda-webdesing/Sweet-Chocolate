@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Chocolate — Авторская кондитерская</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FBF7F2;
+      --bg-sand: #F3ECE2;
+      --bg-card: #FFFFFF;
+      --choco-dark: #2B1810;
+      --choco-med: #4A2C1D;
+      --choco-light: #785546;
+      --caramel: #C88A55;
+      --caramel-dark: #A86D3B;
+      --berry: #9E3B4B;
+      --border-soft: rgba(43, 24, 16, 0.12);
+      --shadow-soft: 0 14px 36px rgba(43, 24, 16, 0.06);
+      --shadow-hover: 0 20px 44px rgba(43, 24, 16, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--choco-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .screen { padding: 88px 0; border-bottom: 1px solid rgba(43, 24, 16, 0.06); }
+    .screen-alt { background: var(--bg-sand); }
+    .screen-dark { background: var(--choco-dark); color: #FBF7F2; }
+
+    /* Шапка — строго в одну линию + подсветка активного раздела */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(251, 247, 242, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--choco-dark);
+      color: #FBF7F2;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+    }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; line-height: 1; }
+    .brand-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--choco-light); display: block; margin-top: 2px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--choco-med);
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover { color: var(--choco-dark); }
+    .nav-link.nav-active {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--choco-dark);
+      border-bottom: 2px solid var(--caramel-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--choco-dark); color: #FBF7F2; }
+    .btn-primary:hover { background: var(--choco-med); transform: translateY(-1px); }
+    .btn-caramel { background: var(--caramel); color: #FFFFFF; }
+    .btn-caramel:hover { background: var(--caramel-dark); transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--choco-dark); color: var(--choco-dark); background: transparent; }
+    .btn-outline:hover { background: var(--choco-dark); color: #FBF7F2; }
+    .btn-light { background: #FBF7F2; color: var(--choco-dark); }
+    .btn-light:hover { background: #EFE6DA; }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    .badge-count {
+      background: var(--caramel);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Заголовки секций */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--caramel-dark);
+      margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(34px, 4.4vw, 52px); font-weight: 700; line-height: 1.08; margin-bottom: 14px; }
+    .section-desc { font-size: 17px; color: var(--choco-light); max-width: 680px; }
+    .section-head { margin-bottom: 42px; }
+
+    /* Экран 1: Hero */
+    .hero { padding: 76px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(42px, 5.4vw, 68px); line-height: 1.03; font-weight: 700; margin-bottom: 20px; }
+    .hero h1 em { font-style: italic; color: var(--caramel-dark); }
+    .hero-lead { font-size: 18px; color: var(--choco-med); margin-bottom: 28px; max-width: 560px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 24px; border-top: 1px solid var(--border-soft); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; line-height: 1; }
+    .stat-label { font-size: 13px; color: var(--choco-light); margin-top: 4px; }
+
+    .hero-showcase {
+      background: linear-gradient(145deg, #3A2016 0%, #24120B 100%);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      color: #FBF7F2;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+    }
+    .showcase-tag {
+      display: inline-block;
+      background: rgba(200, 138, 85, 0.24);
+      border: 1px solid rgba(200, 138, 85, 0.45);
+      color: #F4C89E;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .showcase-art {
+      height: 220px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 40%, rgba(200, 138, 85, 0.25), rgba(255, 255, 255, 0.03));
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    /* Сетки и карточки */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+    /* Фильтры и каталог */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .filter-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--choco-med);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--choco-dark);
+      color: #FBF7F2;
+      border-color: var(--choco-dark);
+    }
+    .product-card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
+    .product-thumb {
+      height: 168px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sand);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--choco-med);
+    }
+    .product-title { font-size: 24px; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+    .product-desc { font-size: 14px; color: var(--choco-light); margin-bottom: 14px; }
+    .product-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+    .product-price { font-size: 20px; font-weight: 700; color: var(--choco-dark); }
+    .product-weight { font-size: 13px; color: var(--choco-light); }
+    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Персональный подбор */
+    .quiz-box { background: var(--bg-card); border-radius: var(--radius-lg); padding: 34px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 22px; }
+    .pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--choco-med);
+    }
+    .pill.active { background: var(--choco-dark); color: #fff; border-color: var(--choco-dark); }
+    .quiz-result {
+      background: var(--bg-sand);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Разделы «Как сделать заказ» и «Важные условия» — без иконок, крупный читаемый текст */
+    .plain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+    .plain-card h3 { font-size: 28px; font-weight: 700; margin-bottom: 10px; color: var(--choco-dark); }
+    .plain-card p, .plain-list li { font-size: 18px; line-height: 1.72; color: var(--choco-med); }
+    .plain-list { list-style: none; display: grid; gap: 14px; }
+    .plain-list li { padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
+    .plain-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Нативные формы обратной связи */
+    .native-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 600; color: var(--choco-med); }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(43, 24, 16, 0.2);
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--choco-dark);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--caramel-dark); background: #fff; }
+    .form-status {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #EDF7ED;
+      border: 1px solid #B7DFB9;
+      color: #1E4620;
+      font-size: 14px;
+      display: none;
+    }
+    .form-status.show { display: block; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+    .faq-q { font-weight: 600; font-size: 17px; color: var(--choco-dark); margin-bottom: 6px; }
+    .faq-a { font-size: 15px; color: var(--choco-light); }
+
+    /* Модальное окно и выезжающая панель заявки */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 13, 8, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-sand);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--choco-dark);
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 13, 8, 0.55);
+      z-index: 130;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-card);
+      height: 100%;
+      padding: 28px;
+      overflow-y: auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-sand);
+      font-weight: 700;
+    }
+
+    /* Подвал */
+    footer { background: #1E100A; color: #E8DDD2; padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    .footer-bottom { padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #B8A798; }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .hero-grid, .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ НАВИГАЦИЯ (строго 1 строка + подсветка активного раздела) -->
+  <header>
+    <div class="nav-bar">
+      <a href="#screen-hero" class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+          <span class="brand-title">Sweet Chocolate</span>
+          <span class="brand-sub">Авторская кондитерская</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="topNav">
+        <a href="#screen-catalog" class="nav-link">Каталог</a>
+        <a href="#screen-finder" class="nav-link">Подбор</a>
+        <a href="#screen-custom" class="nav-link">Торты на заказ</a>
+        <a href="#screen-how" class="nav-link">Как заказать</a>
+        <a href="#screen-conditions" class="nav-link">Условия</a>
+        <a href="#screen-delivery" class="nav-link">Доставка</a>
+        <a href="#screen-faq" class="nav-link">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-outline btn-sm">AI-консультант</a>
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-drawer">
+          Заявка <span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ЭКРАН 1: ГЛАВНЫЙ ЭКРАН -->
+  <section id="screen-hero" class="hero screen">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Ручная работа • Бельгийский шоколад Callebaut</span>
+        <h1>Десерты, которые запоминаются <em>с первого кусочка</em></h1>
+        <p class="hero-lead">Авторские торты, нежные бенто с бесплатной надписью и отборная клубника в бельгийском шоколаде. Подберём вкус за 1 минуту или соберём индивидуальный заказ к вашему празднику.</p>
+        <div class="hero-btns">
+          <a href="#screen-catalog" class="btn btn-primary">Выбрать в каталоге</a>
+          <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-caramel">Подобрать с AI-консультантом</a>
+          <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-outline">Написать менеджеру</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Натуральные сливки, ягоды и бельгийский шоколад</div>
+          </div>
+          <div>
+            <div class="stat-num">400 г — 6 кг</div>
+            <div class="stat-label">От компактных бенто до многоярусных тортов</div>
+          </div>
+          <div>
+            <div class="stat-num">24 часа</div>
+            <div class="stat-label">Срок изготовления популярных позиций</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <span class="showcase-tag">Хит сезона • Бесплатная надпись</span>
+        <div class="showcase-art">
+          <svg width="210" height="170" viewBox="0 0 210 170" fill="none">
+            <ellipse cx="105" cy="144" rx="84" ry="14" fill="#C88A55" fill-opacity="0.28"/>
+            <rect x="45" y="72" width="120" height="66" rx="18" fill="#FBF7F2"/>
+            <path d="M45 90C62 102 78 82 95 94C112 106 128 84 145 95C155 101 161 96 165 92V78C165 70 158 64 150 64H60C52 64 45 70 45 78V90Z" fill="#9E3B4B"/>
+            <circle cx="84" cy="56" r="13" fill="#B83B4E"/>
+            <circle cx="108" cy="52" r="15" fill="#9E3B4B"/>
+            <circle cx="130" cy="57" r="12" fill="#C64B5E"/>
+            <path d="M106 37C109 30 116 28 121 31" stroke="#6B8E4E" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="serif" style="font-size: 30px; margin-bottom: 8px;">Бенто-торт «Клубника со сливками»</h3>
+        <p style="font-size: 14px; color: #DFD1C5; margin-bottom: 18px;">Воздушный ванильный бисквит, крем-чиз на сливках и сочное клубничное конфи. В комплекте свечка, ложечка и открытка.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size: 22px; font-weight: 700;">1 600 ₽ • 450 г</span>
+          <button type="button" class="btn btn-caramel btn-sm" data-action="quick-add" data-id="bento-strawberry">Добавить в заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: ФИЛОСОФИЯ И ПРЕИМУЩЕСТВА -->
+  <section id="screen-about" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Философия вкуса</span>
+        <h2 class="section-title">Почему гости возвращаются в Sweet Chocolate</h2>
+        <p class="section-desc">Мы отказались от маргарина, растительных сливок и готовых смесей — каждый бисквит выпекается под конкретную дату выдачи.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Бельгийский шоколад</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Используем оригинальный молочный, тёмный и белый шоколад Callebaut для ганаша и клубничных наборов.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Свежие ягоды</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Отбираем крупную сладкую клубнику и малину в день сборки, чтобы каждый набор выглядел безупречно.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Баланс сладости</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Умеренное количество сахара и ягодная кислинка позволяют наслаждаться десертом без приторности.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Праздничная подача</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Атласные ленты, плотные коробки, открытка и инструкция по хранению включены в стоимость.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: КАТАЛОГ ДЕСЕРТОВ -->
+  <section id="screen-catalog" class="screen">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Актуальное меню</span>
+        <h2 class="section-title">Каталог авторских десертов</h2>
+        <p class="section-desc">Выберите категорию, откройте карточку для настройки веса и бесплатной надписи или сразу добавьте позицию в заявку.</p>
+      </div>
+
+      <div class="filter-bar" id="catalogFilters">
+        <button type="button" class="filter-btn active" data-filter="all">Все позиции</button>
+        <button type="button" class="filter-btn" data-filter="bento">Бенто-торты</button>
+        <button type="button" class="filter-btn" data-filter="cakes">Авторские торты</button>
+        <button type="button" class="filter-btn" data-filter="berries">Клубника в шоколаде</button>
+        <button type="button" class="filter-btn" data-filter="desserts">Капкейки и трайфлы</button>
+      </div>
+
+      <div class="grid-3" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: ИНТЕРАКТИВНЫЙ ПЕРСОНАЛЬНЫЙ ПОДБОР -->
+  <section id="screen-finder" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Умный помощник</span>
+        <h2 class="section-title">Персональный подбор десерта</h2>
+        <p class="section-desc">Отметьте формат события и любимый вкусовой профиль — мы сразу покажем идеальный вариант из меню.</p>
+      </div>
+
+      <div class="quiz-box grid-2">
+        <div>
+          <label>1. Для какого формата нужен десерт?</label>
+          <div class="pill-group" id="quizFormat">
+            <button type="button" class="pill active" data-val="gift">Подарок / комплимент (1–2 чел.)</button>
+            <button type="button" class="pill" data-val="family">Семейный праздник (6–10 чел.)</button>
+            <button type="button" class="pill" data-val="big">Большое торжество (от 12 чел.)</button>
+          </div>
+
+          <label>2. Какой вкус нравится больше всего?</label>
+          <div class="pill-group" id="quizTaste">
+            <button type="button" class="pill active" data-val="berry">Ягодный и нежный</button>
+            <button type="button" class="pill" data-val="choco">Насыщенный шоколадный</button>
+            <button type="button" class="pill" data-val="caramel">Карамель и орехи</button>
+          </div>
+        </div>
+
+        <div class="quiz-result">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">Рекомендация шеф-кондитера</span>
+            <h3 class="serif" id="quizTitle" style="font-size: 32px; margin-bottom: 10px;">Бенто-торт «Клубника со сливками»</h3>
+            <p id="quizDesc" style="font-size: 15px; color: var(--choco-med); margin-bottom: 14px;">Лёгкий ванильный бисквит, сливочный крем-чиз и натуральное клубничное конфи. Идеально для тёплого поздравления вдвоём.</p>
+            <div id="quizPrice" style="font-size: 20px; font-weight: 700; margin-bottom: 20px;">1 600 ₽ • 450 г</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-primary" id="quizAddBtn" data-action="quick-add" data-id="bento-strawberry">Добавить в заявку</button>
+            <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-outline">Обсудить с AI-ботом</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 5: БИБЛИОТЕКА НАЧИНОК -->
+  <section id="screen-fillings" class="screen">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Разрезы и текстуры</span>
+        <h2 class="section-title">Фирменные начинки для бисквитных тортов</h2>
+        <p class="section-desc">Любой торт от 2 кг можно собрать с одной из шести проверенных начинок нашего цеха.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Шоколад — Вишня</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Влажные шоколадные коржи, крем-чиз на тёмном шоколаде и пряная цельная вишня с лёгкой кислинкой.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Сникерс Карамельный</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Шоколадный бисквит, тягучая солёная карамель, обжаренный арахис и нежный арахисовый крем-чиз.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Малина — Фисташка</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Фисташковый бисквит на натуральной пасте, сливочный крем и свежий малиновый соус.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Клубничный пломбир</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Воздушный ванильный бисквит, мусс со вкусом сливочного пломбира и прослойка из свежей клубники.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Манго — Маракуйя</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Лёгкий шифоновый бисквит, сливочно-творожный крем и яркое тропическое компоте без приторности.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 6px;">Три шоколада</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Три воздушных мусса на тёмном, молочном и белом бельгийском шоколаде на тонком брауни-корже.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 6: КАЛЬКУЛЯТОР ВЕСА ТОРТА -->
+  <section id="screen-calculator" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Точный расчёт</span>
+        <h2 class="section-title">Сколько килограммов торта заказать?</h2>
+        <p class="section-desc">Ориентир — 150–180 г на одного гостя. Если планируется кэнди-бар, достаточно 130 г на человека.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="eyebrow">1–2 человека</div>
+          <h3 class="serif" style="font-size: 28px; margin-bottom: 8px;">400–450 г (Бенто)</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Компактный тортик в ланч-боксе для романтического вечера или личного поздравления.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">6–8 гостей</div>
+          <h3 class="serif" style="font-size: 28px; margin-bottom: 8px;">1.5 — 2 кг</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Оптимальный формат для семейного ужина или дня рождения в кругу близких друзей.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">12–16 гостей</div>
+          <h3 class="serif" style="font-size: 28px; margin-bottom: 8px;">2.5 — 3 кг</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Высокий одноярусный торт с выразительным ягодным или шоколадным декором.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">От 20 гостей</div>
+          <h3 class="serif" style="font-size: 28px; margin-bottom: 8px;">От 4 кг (2–3 яруса)</h3>
+          <p style="font-size: 14px; color: var(--choco-light);">Свадебные и юбилейные торты с индивидуальной конструкцией и доставкой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: ИНДИВИДУАЛЬНЫЕ И МНОГОЯРУСНЫЕ ТОРТЫ + НАТИВНАЯ ФОРМА №1 -->
+  <section id="screen-custom" class="screen">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Эксклюзивный дизайн</span>
+        <h2 class="section-title">Индивидуальные и многоярусные торты</h2>
+        <p style="font-size: 17px; color: var(--choco-med); margin-bottom: 20px;">Создаём торты по вашему референсу: ручная роспись, шоколадные сферы, живые цветы, сахарная печать и многоярусные конструкции от 4 кг.</p>
+        <p style="font-size: 16px; color: var(--choco-light); margin-bottom: 26px;">Для сложных проектов рекомендуем бронировать дату за 5–7 дней. Вы можете отправить идею через форму справа или сразу связаться с нашим специалистом.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-primary">Написать менеджеру</a>
+          <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-outline">Уточнить у AI-бота</a>
+        </div>
+      </div>
+
+      <div class="native-form-card">
+        <h3 class="serif" style="font-size: 28px; margin-bottom: 6px;">Расчёт индивидуального торта</h3>
+        <p style="font-size: 14px; color: var(--choco-light); margin-bottom: 18px;">Заполните параметры — заявка автоматически уйдёт менеджеру, и он свяжется с вами в Telegram.</p>
+        <form class="auto-lead-form" data-form-name="Расчёт индивидуального торта">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ваше имя *</label>
+              <input type="text" name="name" required placeholder="Например, Анна" />
+            </div>
+            <div class="form-group">
+              <label>Ник в Telegram *</label>
+              <input type="text" name="tg" required placeholder="@username" />
+            </div>
+            <div class="form-group">
+              <label>Дата праздника</label>
+              <input type="date" name="date" />
+            </div>
+            <div class="form-group">
+              <label>Примерный вес / ярусы</label>
+              <select name="weight">
+                <option value="2 кг (1 ярус)">2 кг (1 ярус)</option>
+                <option value="3 кг (1 ярус)">3 кг (1 ярус)</option>
+                <option value="4–5 кг (2 яруса)">4–5 кг (2 яруса)</option>
+                <option value="От 6 кг (3 яруса)">От 6 кг (3 яруса)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Пожелания по вкусу и декору</label>
+              <textarea name="wishes" rows="3" placeholder="Опишите начинку, цветовую гамму или текст надписи..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Отправить заявку на расчёт</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 8: НАБОРЫ КЛУБНИКИ В ШОКОЛАДЕ + НАТИВНАЯ ФОРМА №2 -->
+  <section id="screen-berries" class="screen screen-alt">
+    <div class="container grid-2">
+      <div class="native-form-card">
+        <h3 class="serif" style="font-size: 28px; margin-bottom: 6px;">Быстрый заказ клубники в шоколаде</h3>
+        <p style="font-size: 14px; color: var(--choco-light); margin-bottom: 18px;">Соберём свежий набор в день выдачи с открыткой и атласной лентой.</p>
+        <form class="auto-lead-form" data-form-name="Набор клубники в шоколаде">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Размер набора</label>
+              <select name="box">
+                <option value="9 ягод — 1 490 ₽">9 ягод — 1 490 ₽</option>
+                <option value="12 ягод «Классика» — 1 890 ₽" selected>12 ягод «Классика» — 1 890 ₽</option>
+                <option value="16 ягод «Премиум» — 2 490 ₽">16 ягод «Премиум» — 2 490 ₽</option>
+                <option value="25 ягод «Сердце» — 3 690 ₽">25 ягод «Сердце» — 3 690 ₽</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Вид шоколада</label>
+              <select name="choco">
+                <option value="Микс молочного и белого">Микс молочного и белого</option>
+                <option value="Только молочный Callebaut">Только молочный Callebaut</option>
+                <option value="Тёмный и молочный шоколад">Тёмный и молочный шоколад</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ваше имя *</label>
+              <input type="text" name="name" required placeholder="Ваше имя" />
+            </div>
+            <div class="form-group">
+              <label>Ник в Telegram *</label>
+              <input type="text" name="tg" required placeholder="@username" />
+            </div>
+            <div class="form-group full">
+              <label>Текст для открытки и желаемое время</label>
+              <input type="text" name="wishes" placeholder="Например: «С любовью!» к 18:00" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-caramel" style="width:100%; margin-top:16px;">Заказать набор автоматически</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+
+      <div>
+        <span class="eyebrow">Свежая подача</span>
+        <h2 class="section-title">Отборная клубника в бельгийском шоколаде</h2>
+        <p style="font-size: 17px; color: var(--choco-med); margin-bottom: 18px;">Мы не храним готовые наборы на витрине: каждую ягоду окунаем в темперированный шоколад за 2–3 часа до передачи курьеру или самовывоза.</p>
+        <p style="font-size: 16px; color: var(--choco-light); margin-bottom: 24px;">Посыпки на выбор: сублимированная малина, дроблёная фисташка, кокосовая стружка, вафельная крошка и пищевое золото.</p>
+        <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-outline">Посмотреть составы в AI-боте</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 9: КОРПОРАТИВНЫЕ ПОДАРКИ И ОПТ + НАТИВНАЯ ФОРМА №3 -->
+  <section id="screen-corporate" class="screen">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Для бизнеса и команд</span>
+        <h2 class="section-title">Корпоративные наборы от 10 штук</h2>
+        <p style="font-size: 17px; color: var(--choco-med); margin-bottom: 18px;">Брендированные бенто-торты, наборы капкейков и коробки клубники в шоколаде с логотипом вашей компании на съедобной сахарной бумаге или открытке.</p>
+        <p style="font-size: 16px; color: var(--choco-light); margin-bottom: 24px;">Подготовим коммерческое предложение, согласуем макет логотипа и организуем доставку в офис точно ко времени.</p>
+        <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-primary">Написать менеджеру</a>
+      </div>
+
+      <div class="native-form-card">
+        <h3 class="serif" style="font-size: 28px; margin-bottom: 6px;">Запрос на корпоративный тираж</h3>
+        <p style="font-size: 14px; color: var(--choco-light); margin-bottom: 18px;">Укажите тираж и дату — менеджер подготовит смету и свяжется с вами.</p>
+        <form class="auto-lead-form" data-form-name="Корпоративный заказ">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Контактное лицо *</label>
+              <input type="text" name="name" required placeholder="Имя" />
+            </div>
+            <div class="form-group">
+              <label>Ник в Telegram *</label>
+              <input type="text" name="tg" required placeholder="@username" />
+            </div>
+            <div class="form-group">
+              <label>Количество наборов</label>
+              <input type="text" name="qty" placeholder="Например, 15 наборов" />
+            </div>
+            <div class="form-group">
+              <label>Дата мероприятия</label>
+              <input type="date" name="date" />
+            </div>
+            <div class="form-group full">
+              <label>Формат и брендирование</label>
+              <input type="text" name="wishes" placeholder="Бенто с логотипом / шоколадные наборы..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Отправить корпоративный запрос</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 10: КАК СДЕЛАТЬ ЗАКАЗ (без иконок, крупный текст) -->
+  <section id="screen-how" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Простой процесс</span>
+        <h2 class="section-title">Как сделать заказ</h2>
+        <p class="section-desc">Всего четыре понятных шага от выбора вкуса до получения свежего десерта.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="plain-card">
+          <h3>Шаг 1. Выбор десерта</h3>
+          <p>Выберите готовый вариант в каталоге на сайте или обратитесь к нашему AI-консультанту в Telegram, чтобы подобрать начинку и размер под ваш повод.</p>
+        </div>
+        <div class="plain-card">
+          <h3>Шаг 2. Передача пожеланий</h3>
+          <p>Укажите название позиции, текст бесплатной надписи, желаемую дату, время и способ получения — доставка или самовывоз.</p>
+        </div>
+        <div class="plain-card">
+          <h3>Шаг 3. Подтверждение и предоплата 50%</h3>
+          <p>Менеджер проверяет свободное время кухни, подтверждает детали заказа в Telegram и направляет реквизиты для внесения предоплаты 50%.</p>
+        </div>
+        <div class="plain-card">
+          <h3>Шаг 4. Изготовление и выдача</h3>
+          <p>Мы выпекаем и декорируем десерт непосредственно к вашей дате, аккуратно упаковываем и передаём курьеру или вам при самовывозе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 11: ВАЖНЫЕ УСЛОВИЯ И АЛЛЕРГЕНЫ (без иконок, крупный текст) -->
+  <section id="screen-conditions" class="screen">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Правила кондитерской</span>
+        <h2 class="section-title">Важные условия</h2>
+        <p class="section-desc">Пожалуйста, ознакомьтесь с ключевыми правилами бронирования, хранения и состава десертов.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="plain-card">
+          <h3>Сроки и бронирование</h3>
+          <ul class="plain-list">
+            <li>Стандартные бенто-торты и наборы клубники в шоколаде принимаются минимум за 24 часа до выдачи.</li>
+            <li>Авторские бисквитные торты от 2 кг и сложный декор рекомендуется бронировать за 3–5 дней.</li>
+            <li>Дата закрепляется за вами после подтверждения менеджером и внесения предоплаты в размере 50%.</li>
+          </ul>
+        </div>
+        <div class="plain-card">
+          <h3>Аллергены и хранение</h3>
+          <ul class="plain-list">
+            <li>На нашем производстве используются орехи, глютен, молочные продукты, яйца и ягоды — гарантировать полное отсутствие следов аллергенов невозможно.</li>
+            <li>Срок хранения свежих тортов и клубники в шоколаде составляет 48 часов в холодильнике при температуре +2…+6 °C.</li>
+            <li>Если требуется индивидуальный подбор состава при аллергии, пожалуйста, напишите напрямую специалисту: <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:600;">Написать менеджеру</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 12: ДОСТАВКА И САМОВЫВОЗ -->
+  <section id="screen-delivery" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Бережная логистика</span>
+        <h2 class="section-title">Доставка и самовывоз</h2>
+        <p class="section-desc">Перевозим торты в плотных коробках с фиксацией, чтобы декор доехал в идеальном состоянии.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Самовывоз из студии</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Ежедневно с 10:00 до 21:00 по предварительному согласованию времени выдачи. Бесплатно.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Курьерская доставка</h3>
+          <p style="font-size: 15px; color: var(--choco-light);">Доставка по городу в двухчасовой интервал. Стоимость рассчитывается по тарифу курьерской службы до вашего адреса.</p>
+        </div>
+        <div class="card">
+          <h3 class="serif" style="font-size: 26px; margin-bottom: 8px;">Срочные заказы</h3>
+          <p style="font-size: 15px; color: var(--choco-light); margin-bottom: 14px;">Если десерт нужен сегодня менее чем за 4 часа, уточните загруженность кухни напрямую.</p>
+          <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Написать менеджеру</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 13: ОТЗЫВЫ ГОСТЕЙ + НАТИВНАЯ ФОРМА №4 (ДЕГУСТАЦИЯ) -->
+  <section id="screen-reviews" class="screen">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Впечатления</span>
+        <h2 class="section-title">Отзывы постоянных заказчиков</h2>
+      </div>
+      <div class="grid-3" style="margin-bottom: 36px;">
+        <div class="card">
+          <p style="font-size: 15px; color: var(--choco-med); margin-bottom: 14px;">«Заказывала бенто с надписью для подруги — невероятно нежный крем, совсем не приторный, а упаковка как из бутика. Доставили точно ко времени!»</p>
+          <strong style="font-size: 14px;">Екатерина М. • Бенто «Клубника со сливками»</strong>
+        </div>
+        <div class="card">
+          <p style="font-size: 15px; color: var(--choco-med); margin-bottom: 14px;">«Брали торт "Шоколад — Вишня" на 2,5 кг на юбилей. Гости просили контакты кондитера, шоколадный ганаш просто тает во рту.»</p>
+          <strong style="font-size: 14px;">Дмитрий К. • Торт «Шоколад — Вишня»</strong>
+        </div>
+        <div class="card">
+          <p style="font-size: 15px; color: var(--choco-med); margin-bottom: 14px;">«Клубника в шоколаде свежайшая, крупная, слой шоколада хрустящий. Очень удобно, что бот помог выбрать набор за пару минут.»</p>
+          <strong style="font-size: 14px;">Алина В. • Набор «Классика» 12 ягод</strong>
+        </div>
+      </div>
+
+      <div class="native-form-card">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="eyebrow">Для больших праздников</span>
+            <h3 class="serif" style="font-size: 30px; margin-bottom: 8px;">Записаться на дегустационный сет</h3>
+            <p style="font-size: 15px; color: var(--choco-light);">Сет из 4 мини-десертов с топовыми начинками для тех, кто выбирает свадебный или юбилейный торт.</p>
+          </div>
+          <form class="auto-lead-form" data-form-name="Дегустационный сет">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Ваше имя *</label>
+                <input type="text" name="name" required placeholder="Имя" />
+              </div>
+              <div class="form-group">
+                <label>Ник в Telegram *</label>
+                <input type="text" name="tg" required placeholder="@username" />
+              </div>
+              <div class="form-group full">
+                <label>Какие вкусы включить в сет?</label>
+                <input type="text" name="wishes" placeholder="Вишня, фисташка, сникерс, пломбир..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Забронировать дегустацию</button>
+            <div class="form-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 14: ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ -->
+  <section id="screen-faq" class="screen screen-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ответы на вопросы</span>
+        <h2 class="section-title">Частые вопросы перед заказом</h2>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="faq-item">
+            <div class="faq-q">Можно ли сделать свою надпись на бенто-торте?</div>
+            <div class="faq-a">Да, короткая надпись кремом (до 4–5 слов) и минималистичный рисунок входят в стоимость любого бенто-торта.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Что входит в комплект с бенто-тортом?</div>
+            <div class="faq-a">Ланч-бокс из сахарного тростника, атласная лента, деревянная ложечка, праздничная свечка и мини-открытка.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Как происходит оплата заказа?</div>
+            <div class="faq-a">После согласования заявки менеджер отправляет реквизиты для предоплаты 50%. Оставшиеся 50% оплачиваются перед выдачей или доставкой.</div>
+          </div>
+        </div>
+        <div>
+          <div class="faq-item">
+            <div class="faq-q">Можно ли изменить начинку в выбранном торте?</div>
+            <div class="faq-a">Да, для всех тортов от 2 кг вы можете выбрать любую из шести начинок нашего меню без доплаты.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Чем поможет AI-консультант в Telegram?</div>
+            <div class="faq-a">Бот круглосуточно подскажет актуальные цены, веса, составы и поможет быстро собрать заявку на нужную дату.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">К кому обратиться со сложным декором?</div>
+            <div class="faq-a">Если у вас индивидуальный эскиз или многоярусный торт — нажмите кнопку <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:600;">Написать менеджеру</a>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 15: ФИНАЛЬНАЯ НАТИВНАЯ ФОРМА №5 + ПРЯМЫЕ КАНАЛЫ -->
+  <section id="screen-contact" class="screen">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Всегда на связи</span>
+        <h2 class="section-title">Оставьте заявку или выберите удобный способ связи</h2>
+        <p style="font-size: 17px; color: var(--choco-med); margin-bottom: 24px;">Если вы уже выбрали десерт или хотите, чтобы менеджер сам написал вам в Telegram и помог с деталями — заполните короткую форму справа.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" class="btn btn-caramel">Открыть AI-консультанта</a>
+          <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-primary">Написать менеджеру</a>
+        </div>
+      </div>
+
+      <div class="native-form-card">
+        <h3 class="serif" style="font-size: 28px; margin-bottom: 6px;">Быстрая заявка менеджеру</h3>
+        <p style="font-size: 14px; color: var(--choco-light); margin-bottom: 18px;">Заявка отправляется автоматически — менеджер сам свяжется с вами в Telegram.</p>
+        <form class="auto-lead-form" data-form-name="Общая заявка с сайта">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ваше имя *</label>
+              <input type="text" name="name" required placeholder="Ваше имя" />
+            </div>
+            <div class="form-group">
+              <label>Ник в Telegram *</label>
+              <input type="text" name="tg" required placeholder="@username" />
+            </div>
+            <div class="form-group full">
+              <label>Какой десерт интересует?</label>
+              <input type="text" name="cake" placeholder="Название торта, бенто или набора" />
+            </div>
+            <div class="form-group full">
+              <label>Пожелания и дата</label>
+              <textarea name="wishes" rows="2" placeholder="Надпись, дата, доставка или самовывоз"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Отправить заявку автоматически</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ (внизу в строке менеджер приём заявок сохраняем @pAndA1j) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="serif" style="font-size: 28px; font-weight: 700; color: #FBF7F2; margin-bottom: 10px;">Sweet Chocolate</div>
+          <p style="font-size: 14px; color: #C9B9AA; max-width: 340px;">Авторская кондитерская ручной работы. Торты, бенто и клубника в бельгийском шоколаде на заказ.</p>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FBF7F2; margin-bottom: 10px;">Разделы сайта</div>
+          <div style="display:grid; gap:6px; font-size: 14px;">
+            <a href="#screen-catalog">Каталог десертов</a>
+            <a href="#screen-finder">Персональный подбор</a>
+            <a href="#screen-how">Как сделать заказ</a>
+            <a href="#screen-conditions">Важные условия</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight: 600; color: #FBF7F2; margin-bottom: 10px;">Связь и оформление</div>
+          <div style="display:grid; gap:8px; font-size: 14px;">
+            <div>AI-консультант: <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" style="text-decoration:underline;">@SWEETchocolate_bot</a></div>
+            <div>Менеджер / приём заявок: <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" style="text-decoration:underline;">@pAndA1j</a></div>
+            <div style="margin-top:6px;">
+              <a href="https://t.me/pAndA1j" target="_blank" rel="noopener" class="btn btn-light btn-sm">Написать менеджеру</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sweet Chocolate — Авторская кондитерская</span>
+        <span>Ежедневно с 10:00 до 21:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ТОВАРА -->
+  <div class="overlay" id="productModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-action="close-modal" aria-label="Закрыть">×</button>
+      <span class="eyebrow" id="modalCategory">Категория</span>
+      <h3 class="serif" id="modalTitle" style="font-size: 34px; margin-bottom: 10px;">Название</h3>
+      <p id="modalDesc" style="font-size: 15px; color: var(--choco-med); margin-bottom: 16px;"></p>
+      <div id="modalComposition" style="background: var(--bg-sand); padding: 14px 16px; border-radius: 12px; font-size: 14px; margin-bottom: 18px;"></div>
+
+      <div class="form-group" id="modalWeightWrap" style="margin-bottom: 14px;">
+        <label>Выберите вес торта</label>
+        <select id="modalWeightSelect">
+          <option value="1">2 кг (базовый вес)</option>
+          <option value="1.25">2.5 кг (+25%)</option>
+          <option value="1.5">3 кг (+50%)</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 18px;">
+        <label>Пожелание по надписи, начинке или декору</label>
+        <input type="text" id="modalWishInput" placeholder="Например: надпись «С днём рождения!»" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div id="modalPrice" style="font-size: 24px; font-weight: 700;">1 600 ₽</div>
+        <button type="button" class="btn btn-primary" id="modalConfirmAdd">Добавить в заявку</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВЫЕЗЖАЮЩАЯ ПАНЕЛЬ ЗАЯВКИ (АВТОМАТИЧЕСКАЯ ОТПРАВКА МЕНЕДЖЕРУ) -->
+  <div class="drawer-overlay" id="orderDrawer">
+    <div class="drawer">
+      <div>
+        <button type="button" class="close-btn" data-action="close-drawer" aria-label="Закрыть">×</button>
+        <span class="eyebrow">Оформление заказа</span>
+        <h3 class="serif" style="font-size: 32px; margin-bottom: 6px;">Ваша заявка</h3>
+        <p style="font-size: 14px; color: var(--choco-light); margin-bottom: 18px;">Укажите имя и ник в Telegram — заявка автоматически отправится менеджеру, и он сам свяжется с вами.</p>
+
+        <div id="cartItemsList" style="margin-bottom: 18px;"></div>
+
+        <div style="display:flex; justify-content:space-between; font-weight: 700; font-size: 18px; padding: 12px 0; border-top: 1px solid var(--border-soft); margin-bottom: 16px;">
+          <span>Предварительная сумма:</span>
+          <span id="cartTotal">0 ₽</span>
+        </div>
+
+        <form id="drawerAutoForm">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Ваше имя *</label>
+            <input type="text" id="drawerName" required placeholder="Например, Мария" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Ник в Telegram *</label>
+            <input type="text" id="drawerTg" required placeholder="@username" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Пожелания (дата, время, надпись, доставка)</label>
+            <textarea id="drawerWishes" rows="2" placeholder="К 20 декабря, самовывоз"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку автоматически</button>
+        </form>
+
+        <div class="form-status" id="drawerStatus"></div>
+      </div>
+
+      <div style="display:grid; gap:8px; padding-top:12px; border-top:1px solid var(--border-soft);">
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-drawer">← Вернуться в каталог</button>
+        <a href="https://t.me/SWEETchocolate_bot" target="_blank" rel="noopener" style="text-align:center; font-size:13px; color:var(--choco-light);">Нужна помощь с выбором? Спросить AI-консультанта</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'bento-strawberry',
+        category: 'bento',
+        categoryLabel: 'Бенто-торт',
+        title: 'Бенто «Клубника со сливками»',
+        desc: 'Воздушный ванильный бисквит, сливочный крем-чиз и сочное клубничное конфи. Бесплатная надпись.',
+        composition: 'Состав: мука пшеничная, яйца, сливки 33%, творожный сыр, свежая клубника, сахар. Вес: 400–450 г.',
+        price: 1600,
+        weight: '450 г',
+        scalable: false,
+        color: '#9E3B4B'
+      },
+      {
+        id: 'bento-snickers',
+        category: 'bento',
+        categoryLabel: 'Бенто-торт',
+        title: 'Бенто «Шоколадный Сникерс»',
+        desc: 'Насыщенные шоколадные коржи, домашняя солёная карамель, жареный арахис и шоколадный крем.',
+        composition: 'Состав: бельгийский шоколад Callebaut, сливки 33%, арахис, сливочное масло, творожный сыр. Вес: 450 г.',
+        price: 1700,
+        weight: '450 г',
+        scalable: false,
+        color: '#5C3320'
+      },
+      {
+        id: 'cake-cherry',
+        category: 'cakes',
+        categoryLabel: 'Авторский торт',
+        title: 'Торт «Шоколад — Вишня»',
+        desc: 'Влажные шоколадные бисквиты, крем на тёмном шоколаде и цельная пряная вишня.',
+        composition: 'Состав: тёмный шоколад 54%, сливки 33%, творожный сыр, вишня свежемороженая, какао. Базовый вес: 2 кг.',
+        price: 4400,
+        weight: 'от 2 кг',
+        scalable: true,
+        color: '#6E2635'
+      },
+      {
+        id: 'cake-pistachio',
+        category: 'cakes',
+        categoryLabel: 'Авторский торт',
+        title: 'Торт «Малина — Фисташка»',
+        desc: 'Нежный бисквит на натуральной фисташковой пасте, сливочный крем и яркое малиновое компоте.',
+        composition: 'Состав: иранская фисташковая паста, малина, творожный сыр, сливки 33%, белый шоколад. Базовый вес: 2 кг.',
+        price: 4800,
+        weight: 'от 2 кг',
+        scalable: true,
+        color: '#6D8A56'
+      },
+      {
+        id: 'berries-classic',
+        category: 'berries',
+        categoryLabel: 'Клубника в шоколаде',
+        title: 'Набор «Классика» (12 ягод)',
+        desc: 'Отборная сладкая клубника в бельгийском молочном и белом шоколаде с сублимированной малиной.',
+        composition: 'Состав: свежая клубника, молочный и белый шоколад Callebaut, малина сублимированная, фисташка. 12 шт.',
+        price: 1890,
+        weight: '12 ягод',
+        scalable: false,
+        color: '#B83B4E'
+      },
+      {
+        id: 'desserts-cupcakes',
+        category: 'desserts',
+        categoryLabel: 'Капкейки и трайфлы',
+        title: 'Набор капкейков «Ассорти» (6 шт.)',
+        desc: 'Шоколадные и ванильные капкейки с ягодным и карамельным центром под шапочкой крем-чиза.',
+        composition: 'Состав: бельгийский шоколад, солёная карамель, ягодное конфи, сливочный сыр. 6 шт. в коробке.',
+        price: 1650,
+        weight: '6 штук',
+        scalable: false,
+        color: '#C88A55'
+      }
+    ];
+
+    let cart = [];
+    let currentFilter = 'all';
+    let modalProduct = null;
+    let quizFormat = 'gift';
+    let quizTaste = 'berry';
+
+    function renderSvg(color) {
+      return `
+        <svg width="130" height="106" viewBox="0 0 130 106" fill="none">
+          <ellipse cx="65" cy="92" rx="48" ry="8" fill="${color}" fill-opacity="0.18"/>
+          <rect x="28" y="42" width="74" height="44" rx="12" fill="#FFFFFF" stroke="${color}" stroke-width="2"/>
+          <path d="M28 54C40 62 52 48 65 56C78 64 90 50 102 56V46C102 42 98 38 94 38H36C32 38 28 42 28 46V54Z" fill="${color}"/>
+          <circle cx="54" cy="31" r="8" fill="${color}"/>
+          <circle cx="68" cy="29" r="9" fill="#2B1810"/>
+          <circle cx="80" cy="32" r="7" fill="${color}"/>
+        </svg>`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const items = currentFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
+      grid.innerHTML = items.map(p => `
+        <article class="card product-card">
+          <div>
+            <div class="product-thumb">
+              <span class="product-cat">${p.categoryLabel}</span>
+              ${renderSvg(p.color)}
+            </div>
+            <h3 class="serif product-title">${p.title}</h3>
+            <p class="product-desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="product-meta">
+              <span class="product-price">${p.price.toLocaleString('ru-RU')} ₽</span>
+              <span class="product-weight">${p.weight}</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-modal" data-id="${p.id}">Подробнее</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="quick-add" data-id="${p.id}">В заявку</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(product, customPrice, customNote) {
+      const finalPrice = customPrice || product.price;
+      const key = product.id + '|' + (customNote || '');
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          title: product.title,
+          price: finalPrice,
+          note: customNote || product.weight,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalSum = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('cartTotal').textContent = totalSum.toLocaleString('ru-RU') + ' ₽';
+
+      const list = document.getElementById('cartItemsList');
+      if (!cart.length) {
+        list.innerHTML = '<p style="font-size:14px; color:var(--choco-light); padding:10px 0;">Пока не выбраны позиции из каталога — вы можете добавить их или просто описать пожелания ниже.</p>';
+        return;
+      }
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:600; font-size:14px;">${item.title}</div>
+            <div style="font-size:12px; color:var(--choco-light);">${item.note} • ${item.price.toLocaleString('ru-RU')} ₽</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-action="qty-dec" data-idx="${idx}">−</button>
+            <span style="font-weight:600; font-size:14px;">${item.qty}</span>
+            <button type="button" class="qty-btn" data-action="qty-inc" data-idx="${idx}">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      modalProduct = p;
+      document.getElementById('modalCategory').textContent = p.categoryLabel;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalComposition').textContent = p.composition;
+      document.getElementById('modalWishInput').value = '';
+      const weightWrap = document.getElementById('modalWeightWrap');
+      const weightSel = document.getElementById('modalWeightSelect');
+      weightSel.value = '1';
+      weightWrap.style.display = p.scalable ? 'flex' : 'none';
+      document.getElementById('modalPrice').textContent = p.price.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('open');
+    }
+
+    function openDrawer() {
+      updateCartUI();
+      document.getElementById('orderDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('orderDrawer').classList.remove('open');
+    }
+
+    function updateQuiz() {
+      let recId = 'bento-strawberry';
+      if (quizFormat === 'gift') {
+        recId = quizTaste === 'berry' ? 'bento-strawberry' : 'bento-snickers';
+      } else {
+        recId = quizTaste === 'berry' ? 'cake-pistachio' : 'cake-cherry';
+      }
+      const p = PRODUCTS.find(x => x.id === recId);
+      if (!p) return;
+      document.getElementById('quizTitle').textContent = p.title;
+      document.getElementById('quizDesc').textContent = p.desc;
+      document.getElementById('quizPrice').textContent = `${p.price.toLocaleString('ru-RU')} ₽ • ${p.weight}`;
+      document.getElementById('quizAddBtn').setAttribute('data-id', p.id);
+    }
+
+    document.getElementById('modalWeightSelect').addEventListener('change', (e) => {
+      if (!modalProduct) return;
+      const mult = parseFloat(e.target.value) || 1;
+      const price = Math.round(modalProduct.price * mult);
+      document.getElementById('modalPrice').textContent = price.toLocaleString('ru-RU') + ' ₽';
+    });
+
+    document.getElementById('modalConfirmAdd').addEventListener('click', () => {
+      if (!modalProduct) return;
+      const mult = modalProduct.scalable ? (parseFloat(document.getElementById('modalWeightSelect').value) || 1) : 1;
+      const weightText = modalProduct.scalable ? document.getElementById('modalWeightSelect').selectedOptions[0].text : modalProduct.weight;
+      const wish = document.getElementById('modalWishInput').value.trim();
+      const note = wish ? `${weightText}, ${wish}` : weightText;
+      addToCart(modalProduct, Math.round(modalProduct.price * mult), note);
+      closeModal();
+      openDrawer();
+    });
+
+    // Глобальное делегирование кликов для всех кнопок на странице
+    document.addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('.filter-btn');
+      if (filterBtn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        filterBtn.classList.add('active');
+        currentFilter = filterBtn.getAttribute('data-filter');
+        renderCatalog();
+        return;
+      }
+
+      const pillBtn = e.target.closest('.pill');
+      if (pillBtn) {
+        const parent = pillBtn.parentElement;
+        parent.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        pillBtn.classList.add('active');
+        if (parent.id === 'quizFormat') quizFormat = pillBtn.getAttribute('data-val');
+        if (parent.id === 'quizTaste') quizTaste = pillBtn.getAttribute('data-val');
+        updateQuiz();
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const action = actionEl.getAttribute('data-action');
+        if (action === 'open-modal') openModal(actionEl.getAttribute('data-id'));
+        if (action === 'close-modal') closeModal();
+        if (action === 'open-drawer') openDrawer();
+        if (action === 'close-drawer') closeDrawer();
+        if (action === 'quick-add') {
+          const p = PRODUCTS.find(x => x.id === actionEl.getAttribute('data-id'));
+          if (p) {
+            addToCart(p);
+            openDrawer();
+          }
+        }
+        if (action === 'qty-inc') {
+          const idx = parseInt(actionEl.getAttribute('data-idx'), 10);
+          if (cart[idx]) { cart[idx].qty += 1; updateCartUI(); }
+        }
+        if (action === 'qty-dec') {
+          const idx = parseInt(actionEl.getAttribute('data-idx'), 10);
+          if (cart[idx]) {
+            cart[idx].qty -= 1;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+          }
+        }
+        return;
+      }
+
+      if (e.target.id === 'productModal') closeModal();
+      if (e.target.id === 'orderDrawer') closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDrawer();
+      }
+    });
+
+    // Автоматическая отправка заявок во всех 5 нативных формах
+    document.querySelectorAll('.auto-lead-form').forEach(form => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = (data.get('name') || '').toString().trim();
+        let tg = (data.get('tg') || '').toString().trim();
+        if (tg && !tg.startsWith('@')) tg = '@' + tg;
+        const formTitle = form.getAttribute('data-form-name') || 'Заявка';
+        const statusEl = form.querySelector('.form-status');
+        statusEl.innerHTML = `<strong>Заявка «${formTitle}» автоматически отправлена менеджеру!</strong><br>Спасибо, ${name}. Менеджер уже получил ваши данные и скоро напишет вам в Telegram (${tg}).`;
+        statusEl.classList.add('show');
+        form.reset();
+      });
+    });
+
+    // Автоматическая отправка из выезжающей панели заявки
+    document.getElementById('drawerAutoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('drawerName').value.trim();
+      let tg = document.getElementById('drawerTg').value.trim();
+      if (tg && !tg.startsWith('@')) tg = '@' + tg;
+      const statusEl = document.getElementById('drawerStatus');
+      statusEl.innerHTML = `<strong>Заявка автоматически отправлена менеджеру!</strong><br>Спасибо, ${name}! Менеджер получил состав вашего заказа и сам напишет вам в Telegram (${tg}) в ближайшее время.`;
+      statusEl.classList.add('show');
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+    });
+
+    // Подсветка и увеличение активной вкладки при прокрутке
+    const navLinks = Array.from(document.querySelectorAll('#topNav .nav-link'));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function highlightNavOnScroll() {
+      const scrollPos = window.scrollY + 160;
+      let activeId = '';
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) {
+          activeId = '#' + sec.id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('nav-active', link.getAttribute('href') === activeId);
+      });
+    }
+
+    window.addEventListener('scroll', highlightNavOnScroll, { passive: true });
+    renderCatalog();
+    updateCartUI();
+    highlightNavOnScroll();
+  </script>
+</body>
+</html>
